@@ -1,0 +1,316 @@
+/* ─── RESET ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: #030c12;
+  color: #c8e6f0;
+}
+
+/* ─── GRID + AMBIENT GLOW ────────────────────────────────── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,255,200,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,200,0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+  z-index: -2;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: -120px;
+  left: -80px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0,255,180,0.06) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ─── MAIN CONTAINER ─────────────────────────────────────── */
+.app {
+  max-width: 1100px;
+  margin: auto;
+  padding: 36px 24px;
+}
+
+/* ─── HEADER ─────────────────────────────────────────────── */
+.subtitle {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #00e8b8;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  opacity: 0.85;
+}
+
+.title {
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1;
+  color: #dff4fb;
+}
+
+.title span {
+  color: #00ffd5;
+  text-shadow:
+    0 0 30px rgba(0,255,213,0.5),
+    0 0 60px rgba(0,255,213,0.15);
+}
+
+/* ─── DIVIDER ────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  margin: 16px 0 30px;
+  background: linear-gradient(to right, rgba(0,255,213,0.6), rgba(0,255,213,0.1), transparent);
+}
+
+/* ─── FORM ───────────────────────────────────────────────── */
+.form {
+  display: flex;
+  border: 1px solid rgba(0,255,200,0.12);
+  background: rgba(0,255,200,0.03);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 28px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form:focus-within {
+  border-color: rgba(0,255,200,0.3);
+  box-shadow: 0 0 0 3px rgba(0,255,200,0.06);
+}
+
+.form input {
+  flex: 1;
+  padding: 14px 16px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #c8e6f0;
+  font-family: inherit;
+  font-size: 14px;
+  border-right: 1px solid rgba(0,255,200,0.1);
+}
+
+.form input::placeholder {
+  color: #3a6070;
+}
+
+.form button {
+  padding: 14px 22px;
+  background: transparent;
+  border: none;
+  color: #00ffd5;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.form button:hover {
+  background: rgba(0,255,200,0.08);
+}
+
+/* ─── STATS ──────────────────────────────────────────────── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(0,255,200,0.08);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+.stat {
+  background: #030c12;
+  padding: 22px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, rgba(0,255,200,0.3), transparent);
+}
+
+.stat p {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #3a6070;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.stat h3 {
+  font-size: 32px;
+  font-weight: 900;
+  color: #00ffd5;
+  letter-spacing: -1px;
+  text-shadow: 0 0 18px rgba(0,255,200,0.35);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── TABLE CONTAINER ────────────────────────────────────── */
+.table-container {
+  border: 1px solid rgba(0,255,200,0.1);
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(3,14,22,0.8);
+}
+
+/* ─── TABLE HEADER BAR ───────────────────────────────────── */
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  border-bottom: 1px solid rgba(0,255,200,0.08);
+}
+
+.table-header span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #3a6070;
+  text-transform: uppercase;
+}
+
+/* ─── TABLE ──────────────────────────────────────────────── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: 13px 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #00ffd5;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(0,255,200,0.08);
+}
+
+td {
+  padding: 14px 18px;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(0,255,200,0.05);
+  vertical-align: middle;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* ─── ROW LEFT ACCENT ────────────────────────────────────── */
+tr.pass-row td:first-child { border-left: 2px solid #00ff88; }
+tr.fail-row td:first-child { border-left: 2px solid #ff4d6d; }
+
+/* ─── SCORE ──────────────────────────────────────────────── */
+.score {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 13px;
+  color: #ffc857;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── STATUS BADGE ───────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  border-radius: 2px;
+}
+
+.badge::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.badge.pass {
+  background: rgba(0,255,136,0.07);
+  color: #00ff88;
+  border: 1px solid rgba(0,255,136,0.28);
+}
+
+.badge.pass::before {
+  background: #00ff88;
+  box-shadow: 0 0 6px #00ff88;
+}
+
+.badge.fail {
+  background: rgba(255,77,109,0.07);
+  color: #ff4d6d;
+  border: 1px solid rgba(255,77,109,0.28);
+}
+
+.badge.fail::before {
+  background: #ff4d6d;
+  box-shadow: 0 0 6px #ff4d6d;
+}
+
+/* ─── INLINE NUMBER INPUT ────────────────────────────────── */
+input[type="number"] {
+  background: rgba(0,255,200,0.03);
+  border: 1px solid rgba(0,255,200,0.12);
+  border-radius: 3px;
+  padding: 7px 10px;
+  color: #c8e6f0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  width: 68px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="number"]:focus {
+  border-color: rgba(0,255,200,0.35);
+}
+
+/* ─── SAVE BUTTON ────────────────────────────────────────── */
+.save-btn {
+  margin-left: 8px;
+  padding: 7px 14px;
+  border: 1px solid rgba(0,255,200,0.12);
+  border-radius: 3px;
+  background: transparent;
+  color: #3a6070;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.save-btn:hover {
+  color: #00ffd5;
+  border-color: rgba(0,255,200,0.3);
+  background: rgba(0,255,200,0.05);
+}
